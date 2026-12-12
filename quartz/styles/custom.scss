@@ -1,3 +1,226 @@
 @use "./variables.scss" as *;
 
-// put your custom CSS here!
+/* ==========================================================================
+   Obsidian Help (https://obsidian.md/help/) Theme Polish for Quartz v5
+   ========================================================================== */
+
+:root {
+  --obsidian-radius: 8px;
+}
+
+html,
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Signature Obsidian Help link style: normal text + purple underline, purple on hover */
+article a,
+.backlinks a.internal {
+  color: var(--darkgray);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--secondary);
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: var(--secondary);
+    text-decoration-color: var(--secondary);
+  }
+}
+
+article a.internal.tag-link {
+  text-decoration: none;
+  background-color: var(--highlight);
+  color: var(--secondary);
+  padding: 0.1rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.85em;
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--secondary) 20%, transparent);
+    color: var(--secondary);
+  }
+}
+
+/* Headings matching Obsidian Help crisp typography */
+article h1,
+.article-title {
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+article h2,
+article h3,
+article h4 {
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+
+b,
+strong {
+  font-weight: 500;
+}
+
+/* Pill-shaped search bar like Obsidian Help left sidebar */
+.search > .search-button {
+  border-radius: 9999px;
+  background-color: var(--background-primary-alt, var(--lightgray));
+  border: 1px solid var(--lightgray);
+  padding: 0.35rem 0.75rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+
+  &:hover {
+    border-color: var(--gray);
+  }
+}
+
+/* Left sidebar Explorer navigation styling */
+.sidebar.left {
+  border-right: none;
+}
+
+.explorer .explorer-content {
+  ul {
+    padding-left: 0;
+  }
+
+  .folder-outer > ul {
+    padding-left: 0.6rem;
+    margin-left: 0.45rem;
+    border-left: 1px solid var(--lightgray);
+  }
+
+  li > a,
+  .folder-container {
+    border-radius: var(--obsidian-radius);
+    padding: 0.25rem 0.5rem;
+    transition: background-color 0.12s ease, color 0.12s ease;
+  }
+
+  li > a:hover,
+  .folder-container:hover {
+    background-color: var(--background-modifier-hover, rgba(128, 128, 128, 0.1));
+    color: var(--dark);
+  }
+
+  li > a.active {
+    background-color: var(--background-modifier-hover, rgba(128, 128, 128, 0.14));
+    color: var(--dark);
+    font-weight: 500;
+  }
+}
+
+/* Right sidebar: Graph & Table of Contents */
+.graph > .graph-outer {
+  border-radius: var(--obsidian-radius);
+  border: 1px solid var(--lightgray);
+}
+
+.toc .toc-content a {
+  text-decoration: none;
+  font-weight: 400;
+
+  &.in-view {
+    color: var(--dark);
+    font-weight: 500;
+  }
+
+  &:hover {
+    color: var(--secondary);
+  }
+}
+
+/* Code blocks, callouts, tables, images */
+pre {
+  border-radius: var(--obsidian-radius);
+  border: none !important;
+}
+
+.callout {
+  border-radius: var(--obsidian-radius);
+}
+
+img {
+  border-radius: 4px;
+}
+
+table tr:nth-child(even) {
+  background-color: var(--background-primary-alt, rgba(128, 128, 128, 0.05));
+}
+
+/* Obsidian Help helper class: cssclasses: [hide-title] */
+body:has(article.hide-title) .article-title,
+.hide-title .article-title {
+  display: none;
+}
+
+/* Obsidian Help helper class: cssclasses: [list-cards] */
+.list-cards {
+  --list-cards-template: repeat(2, minmax(0, 1fr));
+
+  ul {
+    display: grid;
+    gap: 8px;
+    grid-template-columns: var(--list-cards-template);
+    padding: 0;
+    list-style: none;
+  }
+
+  ul > li {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background-color: var(--background-primary-alt, rgba(128, 128, 128, 0.06));
+    border: 1px solid var(--lightgray);
+    border-radius: var(--obsidian-radius);
+    padding: 1rem;
+    margin: 0;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+
+    &:hover {
+      background-color: var(--background-secondary, rgba(128, 128, 128, 0.12));
+      border-color: var(--gray);
+    }
+
+    a {
+      text-decoration: none;
+      font-weight: 500;
+      color: var(--dark);
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+      }
+    }
+
+    ul {
+      display: block;
+      margin-top: 0.35rem;
+      padding: 0;
+
+      li {
+        border: none;
+        background: transparent;
+        padding: 0;
+        color: var(--gray);
+        font-size: 0.9rem;
+
+        &:hover {
+          background: transparent;
+        }
+      }
+    }
+  }
+
+  @media all and ($mobile) {
+    --list-cards-template: repeat(1, minmax(0, 1fr));
+  }
+}

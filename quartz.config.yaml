@@ -16,30 +16,30 @@ configuration:
     fontOrigin: googleFonts
     cdnCaching: true
     typography:
-      header: Schibsted Grotesk
-      body: Source Sans Pro
-      code: IBM Plex Mono
+      header: Inter
+      body: Inter
+      code: JetBrains Mono
     colors:
       lightMode:
-        light: "#faf8f8"
-        lightgray: "#e5e5e5"
-        gray: "#727272"
-        darkgray: "#4e4e4e"
-        dark: "#2b2b2b"
-        secondary: "#284b63"
-        tertiary: "#587971"
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: "#fff23688"
+        light: "#ffffff"
+        lightgray: "#e4e4e4"
+        gray: "#707070"
+        darkgray: "#222222"
+        dark: "#222222"
+        secondary: "#8a5cf5"
+        tertiary: "#7c3aed"
+        highlight: rgba(138, 92, 245, 0.12)
+        textHighlight: rgba(255, 208, 0, 0.4)
       darkMode:
-        light: "#161618"
-        lightgray: "#393639"
-        gray: "#7f7f7f"
-        darkgray: "#d4d4d4"
-        dark: "#ebebec"
-        secondary: "#7b97aa"
-        tertiary: "#84a59d"
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: "#b3aa0288"
+        light: "#101010"
+        lightgray: "#333333"
+        gray: "#999999"
+        darkgray: "#dadada"
+        dark: "#efefef"
+        secondary: "#a882ff"
+        tertiary: "#c4abff"
+        highlight: rgba(168, 130, 255, 0.15)
+        textHighlight: rgba(255, 208, 0, 0.35)
   links:
     markdownLinkResolution: shortest
   contentIndex:
@@ -107,10 +107,13 @@ plugins:
     enabled: false
     order: 92
   - source: "@quartz-themes/core"
-    enabled: false
+    enabled: true
     options:
       theme: default
       mode: both
+      themeFonts: false
+      snippets:
+        - ./quartz/styles/obsidian-help.css
   - source: "@quartz-community/explicit-publish"
     enabled: false
   - source: "@quartz-community/unlisted-pages"
